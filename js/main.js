@@ -67,30 +67,6 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---- Formulir kontak → email ---- */
-  var form = document.getElementById('contactForm');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = form.elements;
-    var missing = ['name', 'email', 'message'].filter(function (n) { return !f[n].value.trim(); });
-    if (missing.length || !f.email.checkValidity()) {
-      (missing.length ? f[missing[0]] : f.email).focus();
-      form.reportValidity && form.reportValidity();
-      return;
-    }
-    var subject = '[taka.co.id] ' + f.topic.value + ' — ' + (f.company.value || f.name.value);
-    var body = [
-      'Nama: ' + f.name.value,
-      'Perusahaan: ' + f.company.value,
-      'Email: ' + f.email.value,
-      'Telepon: ' + f.phone.value,
-      'Kebutuhan: ' + f.topic.value,
-      '',
-      f.message.value
-    ].join('\n');
-    window.location.href = 'mailto:sales@taka.co.id?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  });
-
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
